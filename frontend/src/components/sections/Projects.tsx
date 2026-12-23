@@ -85,8 +85,10 @@ export default function Projects() {
     const getTravel = () => Math.min(window.innerHeight * 0.62, 500);
     const getStickyOffset = () =>
       Math.min(Math.max(window.innerHeight * 0.14, 96), 140);
+    const getIncomingOffset = () =>
+      Math.max(window.innerHeight - getStickyOffset() + 40, getTravel());
     const getScrollDistance = () =>
-      Math.max(2600, (cards.length - 1 + 0.3) * getTravel());
+      Math.max(3000, cards.length * getTravel());
     const syncStageHeight = () => {
       stage.style.minHeight = `${
         getScrollDistance() + window.innerHeight - getStickyOffset()
@@ -97,7 +99,9 @@ export default function Projects() {
 
     const context = gsap.context(() => {
       gsap.set(cards, {
-        y: (index) => index * getTravel(),
+        // Keep every incoming card below the viewport until its own turn.
+        // This prevents Project 02 from covering Project 01's footer on entry.
+        y: (index) => (index === 0 ? 0 : getIncomingOffset()),
         opacity: 1,
         x: 0,
         xPercent: 0,
@@ -119,7 +123,9 @@ export default function Projects() {
       });
 
       cards.slice(1).forEach((card, index) => {
-        const transitionStart = 0.3 + index;
+        // Let the first card settle in its sticky frame and expose its full
+        // footer before the next project starts entering from below.
+        const transitionStart = 1 + index;
 
         timeline.to(
           card,

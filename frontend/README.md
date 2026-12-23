@@ -16,6 +16,14 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Booking requests
+
+The booking form sends email through Resend. Copy `.env.example` to `.env.local`,
+then set `RESEND_API_KEY` to your Resend API key and `RESEND_FROM_EMAIL` to a
+sender address permitted by your Resend account. Restart the development server
+after changing environment variables. Without these values, `/api/contact`
+returns `503 Service Unavailable`.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

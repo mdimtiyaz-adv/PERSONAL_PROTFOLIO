@@ -6,8 +6,8 @@ export default function Skills() {
           <p className="section-kicker">skills</p>
           <h2>what i work with</h2>
           <p>
-            A practical toolkit for building dependable products from the
-            first interface to the final API.
+            A practical toolkit for building dependable products from the first
+            interface to the final API.
           </p>
         </div>
 
@@ -17,6 +17,7 @@ export default function Skills() {
             <h3>frontend</h3>
             <ul>
               <li>React</li>
+              <li>JavaScript</li>
               <li>Next.js</li>
               <li>TypeScript</li>
               <li>HTML &amp; CSS</li>
