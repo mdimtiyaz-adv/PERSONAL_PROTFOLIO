@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#17152d"/>
+      <stop offset="1" stop-color="#292247"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f8d477"/>
+      <stop offset="1" stop-color="#e99d5c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="900" fill="url(#background)"/>
+  <circle cx="1285" cy="126" r="210" fill="#735ca9" opacity=".14"/>
+  <circle cx="155" cy="820" r="270" fill="#e99d5c" opacity=".08"/>
+  <rect x="76" y="58" width="1288" height="784" rx="28" fill="#111322" stroke="#4a4266" stroke-width="2"/>
+  <path d="M76 132h1288" stroke="#39344e" stroke-width="2"/>
+  <circle cx="116" cy="96" r="9" fill="#fb7185"/>
+  <circle cx="148" cy="96" r="9" fill="#fbbf24"/>
+  <circle cx="180" cy="96" r="9" fill="#34d399"/>
+  <text x="226" y="105" fill="#a9a2c2" font-family="Arial, sans-serif" font-size="21">Bank Management System</text>
+  <rect x="1091" y="78" width="229" height="36" rx="18" fill="#2c271f" stroke="#806c40"/>
+  <circle cx="1116" cy="96" r="6" fill="#f8d477"/>
+  <text x="1134" y="103" fill="#f3d996" font-family="Arial, sans-serif" font-size="16">JAVA • JDBC • POSTGRESQL</text>
+
+  <text x="132" y="205" fill="#f8d477" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="3">DATABASE-DRIVEN BANKING PROJECT</text>
+  <text x="132" y="269" fill="#f7f5ff" font-family="Arial, sans-serif" font-size="44" font-weight="700">Banking data, organized by design.</text>
+  <text x="132" y="309" fill="#b8b2ca" font-family="Arial, sans-serif" font-size="20">A modular Java project for exploring relational persistence and application layers.</text>
+
+  <rect x="132" y="363" width="1176" height="344" rx="20" fill="#1b1a2c" stroke="#49415f" stroke-width="2"/>
+  <text x="174" y="416" fill="#eeeaf8" font-family="Arial, sans-serif" font-size="24" font-weight="700">Domain models</text>
+  <text x="174" y="446" fill="#918aa8" font-family="Arial, sans-serif" font-size="16">Core banking records represented in the application</text>
+
+  <g font-family="Arial, sans-serif">
+    <rect x="174" y="481" width="235" height="116" rx="14" fill="#28243c" stroke="#554b70"/>
+    <circle cx="207" cy="517" r="13" fill="url(#gold)"/>
+    <text x="232" y="524" fill="#f6f2ff" font-size="20" font-weight="700">Account</text>
+    <text x="198" y="565" fill="#aaa3be" font-size="15">Account records</text>
+
+    <rect x="432" y="481" width="235" height="116" rx="14" fill="#28243c" stroke="#554b70"/>
+    <circle cx="465" cy="517" r="13" fill="#a78bfa"/>
+    <text x="490" y="524" fill="#f6f2ff" font-size="20" font-weight="700">Customer</text>
+    <text x="456" y="565" fill="#aaa3be" font-size="15">Customer records</text>
+
+    <rect x="690" y="481" width="235" height="116" rx="14" fill="#28243c" stroke="#554b70"/>
+    <circle cx="723" cy="517" r="13" fill="#60a5fa"/>
+    <text x="748" y="524" fill="#f6f2ff" font-size="20" font-weight="700">Card</text>
+    <text x="714" y="565" fill="#aaa3be" font-size="15">Card model</text>
+
+    <rect x="948" y="481" width="318" height="116" rx="14" fill="#28243c" stroke="#554b70"/>
+    <circle cx="981" cy="517" r="13" fill="#5eead4"/>
+    <text x="1006" y="524" fill="#f6f2ff" font-size="20" font-weight="700">Transaction</text>
+    <text x="972" y="565" fill="#aaa3be" font-size="15">Transaction model</text>
+  </g>
+
+  <text x="174" y="654" fill="#f8d477" font-family="Consolas, monospace" font-size="16">CONFIG</text>
+  <path d="M252 648h48" stroke="#7d719c" stroke-width="2"/>
+  <text x="316" y="654" fill="#f8d477" font-family="Consolas, monospace" font-size="16">DOMAIN</text>
+  <path d="M398 648h48" stroke="#7d719c" stroke-width="2"/>
+  <text x="462" y="654" fill="#f8d477" font-family="Consolas, monospace" font-size="16">REPOSITORY</text>
+  <path d="M578 648h48" stroke="#7d719c" stroke-width="2"/>
+  <text x="642" y="654" fill="#f8d477" font-family="Consolas, monospace" font-size="16">SERVICES</text>
+  <path d="M734 648h48" stroke="#7d719c" stroke-width="2"/>
+  <text x="798" y="654" fill="#f8d477" font-family="Consolas, monospace" font-size="16">JDBC</text>
+  <path d="M856 648h48" stroke="#7d719c" stroke-width="2"/>
+  <text x="920" y="654" fill="#f8d477" font-family="Consolas, monospace" font-size="16">POSTGRESQL</text>
+  <rect x="132" y="746" width="1176" height="56" rx="14" fill="#211e33"/>
+  <text x="166" y="781" fill="#bbb4d0" font-family="Consolas, monospace" font-size="17">Database settings are supplied through environment variables.</text>
+</svg>

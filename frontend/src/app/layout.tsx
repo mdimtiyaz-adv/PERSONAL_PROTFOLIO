@@ -1,4 +1,6 @@
 import "./globals.css";
+import "lenis/dist/lenis.css";
+import SmoothScroll from "@/components/layouts/SmoothScroll";
 
 export default function RootLayout({
   children,
@@ -8,7 +10,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body suppressHydrationWarning>
-        {children}
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );
