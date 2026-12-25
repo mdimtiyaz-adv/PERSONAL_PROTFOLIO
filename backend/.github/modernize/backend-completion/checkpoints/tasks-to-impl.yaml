@@ -1,0 +1,513 @@
+metadata:
+  generated: "2026-12-25"
+  source_tasks: "backend/.github/modernize/backend-completion/plan.md"
+  last_updated: "2026-12-25"
+
+summary:
+  total_tasks: 15
+  completed_tasks: 14
+  in_progress_tasks: 0
+  pending_tasks: 1
+  completion_percentage: 93.3
+
+tasks:
+  - task_id: "T001"
+    description: "Add JUnit Jupiter and Javalin TestTools dependencies."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "backend/pom.xml"
+          changes:
+            - change_type: "modified"
+              description: "Added test-scoped JUnit Jupiter and Javalin TestTools dependencies."
+    verification:
+      build_passed: true
+      test_results:
+        command: "mvn -f backend/pom.xml test (JDK 21)"
+        passed: 0
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Maven resolved the test dependencies and compiled the project."
+    upstream_trace:
+      plan_item: "1.1"
+      requirements: ["REQ-001", "REQ-011"]
+      full_trace: "REQ-001,REQ-011 -> Phase-1.1 -> T001 -> backend/pom.xml"
+  - task_id: "T002"
+    description: "Create injectable application config and app factory; keep Main on port 7070."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "backend/src/main/java/com/portfolio/Main.java"
+          changes:
+            - change_type: "modified"
+              description: "Starts the factory-created Javalin app using the configured port."
+        - file: "backend/src/main/java/com/portfolio/PortfolioApplication.java"
+          changes:
+            - change_type: "added"
+              description: "Centralizes application assembly and route registration."
+        - file: "backend/src/main/java/com/portfolio/config/ApplicationConfig.java"
+          changes:
+            - change_type: "added"
+              description: "Provides port, CORS, and contact email configuration."
+    verification:
+      build_passed: true
+      test_results:
+        command: "mvn -f backend/pom.xml test (JDK 21)"
+        passed: 0
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Java 21 compilation passed; standalone process startup is tracked under T015."
+    upstream_trace:
+      plan_item: "1.2"
+      requirements: ["REQ-001", "REQ-002", "REQ-011"]
+      full_trace: "REQ-001,REQ-002,REQ-011 -> Phase-1.2 -> T002 -> Main.java,PortfolioApplication.java,ApplicationConfig.java"
+  - task_id: "T003"
+    description: "Add API configuration tests for CORS and JSON errors."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "backend/src/test/java/com/portfolio/api/ApiConfigurationTest.java"
+          changes:
+            - change_type: "added"
+              description: "Tests allowed/rejected origins, preflight, and JSON 404 responses."
+    verification:
+      build_passed: true
+      test_results:
+        command: "mvn -f backend/pom.xml clean test (JDK 21)"
+        passed: 4
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "The configured localhost origin is exact; a different localhost port is rejected."
+    upstream_trace:
+      plan_item: "2.1"
+      requirements: ["REQ-001", "REQ-008", "REQ-009", "REQ-010", "REQ-011"]
+      full_trace: "REQ-001,REQ-008,REQ-009,REQ-010,REQ-011 -> Phase-2.1 -> T003 -> ApiConfigurationTest.java"
+  - task_id: "T004"
+    description: "Implement shared CORS and JSON API error handling."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "backend/src/main/java/com/portfolio/config/CorsConfig.java"
+          changes:
+            - change_type: "added"
+              description: "Restricts CORS to the configured frontend origin."
+        - file: "backend/src/main/java/com/portfolio/api/ApiErrorHandler.java"
+          changes:
+            - change_type: "added"
+              description: "Returns JSON for unmatched routes and logged unexpected exceptions."
+        - file: "backend/src/main/java/com/portfolio/dto/ErrorResponse.java"
+          changes:
+            - change_type: "added"
+              description: "Defines the shared error JSON shape."
+        - file: "backend/src/main/java/com/portfolio/PortfolioApplication.java"
+          changes:
+            - change_type: "modified"
+              description: "Registers shared CORS and error handling."
+    verification:
+      build_passed: true
+      test_results:
+        command: "mvn -f backend/pom.xml clean test (JDK 21)"
+        passed: 4
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Allowed-origin preflight and error shape tests passed."
+    upstream_trace:
+      plan_item: "2.1"
+      requirements: ["REQ-001", "REQ-008", "REQ-009", "REQ-010", "REQ-011"]
+      full_trace: "REQ-001,REQ-008,REQ-009,REQ-010,REQ-011 -> Phase-2.1 -> T004 -> CorsConfig.java,ApiErrorHandler.java"
+  - task_id: "T005"
+    description: "Add project endpoint contract tests."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "backend/src/test/java/com/portfolio/api/ProjectControllerTest.java"
+          changes:
+            - change_type: "added"
+              description: "Covers project list, slug lookup, unknown-slug 404, and featured filtering."
+    verification:
+      build_passed: true
+      test_results:
+        command: "mvn -f backend/pom.xml clean test (JDK 21)"
+        passed: 4
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Tests use Javalin TestTools HTTP requests."
+    upstream_trace:
+      plan_item: "3.2"
+      requirements: ["REQ-002", "REQ-003", "REQ-004", "REQ-008", "REQ-011"]
+      full_trace: "REQ-002,REQ-003,REQ-004,REQ-008,REQ-011 -> Phase-3.2 -> T005 -> ProjectControllerTest.java"
+  - task_id: "T006"
+    description: "Add skill and experience endpoint tests."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "backend/src/test/java/com/portfolio/api/PortfolioDataControllerTest.java"
+          changes:
+            - change_type: "added"
+              description: "Covers skill categories and the initially empty experiences list."
+    verification:
+      build_passed: true
+      test_results:
+        command: "mvn -f backend/pom.xml clean test (JDK 21)"
+        passed: 2
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Both endpoints returned the expected JSON response shapes."
+    upstream_trace:
+      plan_item: "3.3"
+      requirements: ["REQ-002", "REQ-003", "REQ-005", "REQ-006", "REQ-008", "REQ-011"]
+      full_trace: "REQ-002,REQ-003,REQ-005,REQ-006,REQ-008,REQ-011 -> Phase-3.3 -> T006 -> PortfolioDataControllerTest.java"
+  - task_id: "T007"
+    description: "Create immutable portfolio models, DTOs, and static in-memory data."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "backend/src/main/java/com/portfolio/model/"
+          changes:
+            - change_type: "added"
+              description: "Added immutable project, case study, skill group, and experience records."
+        - file: "backend/src/main/java/com/portfolio/dto/"
+          changes:
+            - change_type: "added"
+              description: "Added project, case study, skill group, and experience response records."
+        - file: "backend/src/main/java/com/portfolio/data/PortfolioData.java"
+          changes:
+            - change_type: "added"
+              description: "Copied six project records and four skill groups; experiences remain empty."
+    verification:
+      build_passed: true
+      test_results:
+        command: "mvn -f backend/pom.xml clean test (JDK 21)"
+        passed: 6
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "API contract tests validated static data shapes and counts."
+    upstream_trace:
+      plan_item: "3.1"
+      requirements: ["REQ-002", "REQ-003", "REQ-004", "REQ-005", "REQ-006"]
+      full_trace: "REQ-002,REQ-003,REQ-004,REQ-005,REQ-006 -> Phase-3.1 -> T007 -> model,DTO,data packages"
+  - task_id: "T008"
+    description: "Implement project services and API routes."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "backend/src/main/java/com/portfolio/service/ProjectService.java"
+          changes:
+            - change_type: "added"
+              description: "Implements list, slug lookup, and featured filtering."
+        - file: "backend/src/main/java/com/portfolio/api/ProjectController.java"
+          changes:
+            - change_type: "added"
+              description: "Registers all three project endpoints and JSON 404 responses."
+    verification:
+      build_passed: true
+      test_results:
+        command: "mvn -f backend/pom.xml clean test (JDK 21)"
+        passed: 4
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "The fixed featured route is registered before the parameterized slug route."
+    upstream_trace:
+      plan_item: "3.2"
+      requirements: ["REQ-002", "REQ-003", "REQ-004", "REQ-008", "REQ-011"]
+      full_trace: "REQ-002,REQ-003,REQ-004,REQ-008,REQ-011 -> Phase-3.2 -> T008 -> ProjectService.java,ProjectController.java"
+  - task_id: "T009"
+    description: "Implement skill and experience services and API routes."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "backend/src/main/java/com/portfolio/service/SkillService.java"
+          changes:
+            - change_type: "added"
+              description: "Maps immutable skill data to response records."
+        - file: "backend/src/main/java/com/portfolio/service/ExperienceService.java"
+          changes:
+            - change_type: "added"
+              description: "Maps the initially empty experience source to responses."
+        - file: "backend/src/main/java/com/portfolio/api/SkillController.java"
+          changes:
+            - change_type: "added"
+              description: "Registers GET /api/skills."
+        - file: "backend/src/main/java/com/portfolio/api/ExperienceController.java"
+          changes:
+            - change_type: "added"
+              description: "Registers GET /api/experiences."
+    verification:
+      build_passed: true
+      test_results:
+        command: "mvn -f backend/pom.xml clean test (JDK 21)"
+        passed: 2
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Skill data and empty experience response tests passed."
+    upstream_trace:
+      plan_item: "3.3"
+      requirements: ["REQ-002", "REQ-003", "REQ-005", "REQ-006", "REQ-008", "REQ-011"]
+      full_trace: "REQ-002,REQ-003,REQ-005,REQ-006,REQ-008,REQ-011 -> Phase-3.3 -> T009 -> skill/experience services and controllers"
+  - task_id: "T010"
+    description: "Add contact endpoint validation and provider contract tests."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "backend/src/test/java/com/portfolio/api/ContactControllerTest.java"
+          changes:
+            - change_type: "added"
+              description: "Covers invalid/malformed input, missing config, valid delivery, escaping, and provider rejection."
+    verification:
+      build_passed: true
+      test_results:
+        command: "mvn -f backend/pom.xml clean test (JDK 21)"
+        passed: 5
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "The Resend adapter is exercised only against a local HttpServer stub."
+    upstream_trace:
+      plan_item: "4.1"
+      requirements: ["REQ-002", "REQ-007", "REQ-011"]
+      full_trace: "REQ-002,REQ-007,REQ-011 -> Phase-4.1 -> T010 -> ContactControllerTest.java"
+  - task_id: "T011"
+    description: "Add contact DTOs, environment configuration, and Resend adapter boundary."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "backend/src/main/java/com/portfolio/config/ContactEmailConfig.java"
+          changes:
+            - change_type: "added"
+              description: "Loads Resend settings from environment variables and allows endpoint injection in tests."
+        - file: "backend/src/main/java/com/portfolio/dto/ContactRequest.java"
+          changes:
+            - change_type: "added"
+              description: "Defines the name, address, and number request fields."
+        - file: "backend/src/main/java/com/portfolio/dto/ContactResponse.java"
+          changes:
+            - change_type: "added"
+              description: "Defines successful contact submission response."
+        - file: "backend/src/main/java/com/portfolio/service/EmailSender.java"
+          changes:
+            - change_type: "added"
+              description: "Defines the isolated email delivery boundary."
+        - file: "backend/src/main/java/com/portfolio/service/ResendEmailClient.java"
+          changes:
+            - change_type: "added"
+              description: "Sends escaped email content using the JDK HttpClient."
+    verification:
+      build_passed: true
+      test_results:
+        command: "mvn -f backend/pom.xml clean test (JDK 21)"
+        passed: 5
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "No live Resend credentials or external email delivery used."
+    upstream_trace:
+      plan_item: "4.2"
+      requirements: ["REQ-001", "REQ-002", "REQ-007", "REQ-008", "REQ-009", "REQ-010", "REQ-011"]
+      full_trace: "REQ-001,REQ-002,REQ-007,REQ-008,REQ-009,REQ-010,REQ-011 -> Phase-4.2 -> T011 -> ContactEmailConfig,DTOs,EmailSender,ResendEmailClient"
+  - task_id: "T012"
+    description: "Implement contact service/controller without persistence."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "backend/src/main/java/com/portfolio/service/ContactService.java"
+          changes:
+            - change_type: "added"
+              description: "Validates and trims requests, then delegates exactly once to EmailSender."
+        - file: "backend/src/main/java/com/portfolio/api/ContactController.java"
+          changes:
+            - change_type: "added"
+              description: "Registers POST /api/contact and maps JSON error statuses."
+        - file: "backend/src/main/java/com/portfolio/PortfolioApplication.java"
+          changes:
+            - change_type: "modified"
+              description: "Registers the configured contact route."
+    verification:
+      build_passed: true
+      test_results:
+        command: "mvn -f backend/pom.xml clean test (JDK 21)"
+        passed: 5
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "No repository, database, or contact-submission persistence was added."
+    upstream_trace:
+      plan_item: "4.2"
+      requirements: ["REQ-001", "REQ-002", "REQ-007", "REQ-008", "REQ-009", "REQ-010", "REQ-011"]
+      full_trace: "REQ-001,REQ-002,REQ-007,REQ-008,REQ-009,REQ-010,REQ-011 -> Phase-4.2 -> T012 -> ContactService.java,ContactController.java"
+  - task_id: "T013"
+    description: "Add service unit tests."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "backend/src/test/java/com/portfolio/service/ProjectServiceTest.java"
+          changes:
+            - change_type: "added"
+              description: "Covers static project data, unique IDs, immutable results, and featured lookup."
+        - file: "backend/src/test/java/com/portfolio/service/ContactServiceTest.java"
+          changes:
+            - change_type: "added"
+              description: "Covers validation, missing configuration, trimming, and one-send behavior."
+    verification:
+      build_passed: true
+      test_results:
+        command: "mvn -f backend/pom.xml clean test (JDK 21)"
+        passed: 5
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Service tests passed without any persistence layer."
+    upstream_trace:
+      plan_item: "5.1"
+      requirements: ["REQ-008", "REQ-009", "REQ-010", "REQ-011"]
+      full_trace: "REQ-008,REQ-009,REQ-010,REQ-011 -> Phase-5.1 -> T013 -> ProjectServiceTest.java,ContactServiceTest.java"
+  - task_id: "T014"
+    description: "Document the API, configuration, CORS, and backend run/test commands."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "docs/api-documentation.md"
+          changes:
+            - change_type: "modified"
+              description: "Documented routes, payloads, errors, CORS, Resend settings, and test steps."
+        - file: "README.md"
+          changes:
+            - change_type: "modified"
+              description: "Corrected backend framework description and added run/test instructions."
+    verification:
+      build_passed: true
+      test_results:
+        command: "Documentation review"
+        passed: 0
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Frontend files were not edited; README clarifies the current frontend contact route remains separate."
+    upstream_trace:
+      plan_item: "5.2"
+      requirements: ["REQ-001", "REQ-007", "REQ-010", "REQ-011"]
+      full_trace: "REQ-001,REQ-007,REQ-010,REQ-011 -> Phase-5.2 -> T014 -> README.md,docs/api-documentation.md"
+  - task_id: "T015"
+    description: "Run clean tests and standalone port-7070 API/CORS smoke checks."
+    status: "blocked"
+    implementation:
+      files_changed: []
+    verification:
+      build_passed: true
+      test_results:
+        command: "mvn -f backend/pom.xml clean test (JDK 21)"
+        passed: 20
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "All six routes and CORS passed in-process HTTP tests. The Java debugger launch tool then reported a Maven build failure before the standalone process started; no retry or terminal launch was made, so port-7070 smoke verification remains unconfirmed."
+    upstream_trace:
+      plan_item: "5.1"
+      requirements: ["REQ-008", "REQ-009", "REQ-010", "REQ-011"]
+      full_trace: "REQ-008,REQ-009,REQ-010,REQ-011 -> Phase-5.1 -> T015 -> in-process HTTP tests; standalone startup pending"
+
+pending_tasks:
+  - task_id: "T015"
+    description: "Confirm standalone Main startup on port 7070 and direct HTTP smoke checks."
+    blocked_by: ["Java debugger launch returned a Maven build failure."]
+    priority: "P1"
+    reason: "The build/test lifecycle passed through Maven, but the separate debugger-managed launch did not start."
+
+untracked_changes: []
+
+traceability_chain:
+  - chain_id: "TRACE-001"
+    requirement: "REQ-001"
+    plan_phase: "Phase-1"
+    plan_item: "1.1,1.2"
+    tasks: ["T001", "T002", "T004", "T011", "T014"]
+    files: ["backend/pom.xml", "backend/src/main/java/com/portfolio/PortfolioApplication.java", "backend/src/main/java/com/portfolio/Main.java", "README.md"]
+    status: "complete"
+  - chain_id: "TRACE-002"
+    requirement: "REQ-002"
+    plan_phase: "Phase-1"
+    plan_item: "1.2,3.1,3.2,3.3,4.2"
+    tasks: ["T002", "T007", "T008", "T009", "T011", "T012"]
+    files: ["backend/src/main/java/com/portfolio/model/", "backend/src/main/java/com/portfolio/data/PortfolioData.java", "backend/src/main/java/com/portfolio/service/", "backend/src/main/java/com/portfolio/api/"]
+    status: "complete"
+  - chain_id: "TRACE-003"
+    requirement: "REQ-003"
+    plan_phase: "Phase-3"
+    plan_item: "3.1,3.2,3.3,4.2"
+    tasks: ["T007", "T008", "T009", "T012"]
+    files: ["backend/src/main/java/com/portfolio/data/PortfolioData.java", "backend/src/main/java/com/portfolio/service/ContactService.java"]
+    status: "complete"
+  - chain_id: "TRACE-004"
+    requirement: "REQ-004"
+    plan_phase: "Phase-3"
+    plan_item: "3.1,3.2"
+    tasks: ["T005", "T007", "T008"]
+    files: ["backend/src/main/java/com/portfolio/api/ProjectController.java", "backend/src/test/java/com/portfolio/api/ProjectControllerTest.java"]
+    status: "complete"
+  - chain_id: "TRACE-005"
+    requirement: "REQ-005"
+    plan_phase: "Phase-3"
+    plan_item: "3.1,3.3"
+    tasks: ["T006", "T007", "T009"]
+    files: ["backend/src/main/java/com/portfolio/api/SkillController.java", "backend/src/test/java/com/portfolio/api/PortfolioDataControllerTest.java"]
+    status: "complete"
+  - chain_id: "TRACE-006"
+    requirement: "REQ-006"
+    plan_phase: "Phase-3"
+    plan_item: "3.1,3.3"
+    tasks: ["T006", "T007", "T009"]
+    files: ["backend/src/main/java/com/portfolio/api/ExperienceController.java", "backend/src/test/java/com/portfolio/api/PortfolioDataControllerTest.java"]
+    status: "complete"
+  - chain_id: "TRACE-007"
+    requirement: "REQ-007"
+    plan_phase: "Phase-4"
+    plan_item: "4.1,4.2"
+    tasks: ["T010", "T011", "T012", "T013"]
+    files: ["backend/src/main/java/com/portfolio/api/ContactController.java", "backend/src/main/java/com/portfolio/service/ContactService.java", "backend/src/main/java/com/portfolio/service/ResendEmailClient.java", "backend/src/test/java/com/portfolio/api/ContactControllerTest.java"]
+    status: "complete"
+  - chain_id: "TRACE-008"
+    requirement: "REQ-008"
+    plan_phase: "Phase-2"
+    plan_item: "2.1,5.1"
+    tasks: ["T003", "T004", "T015"]
+    files: ["backend/src/main/java/com/portfolio/config/CorsConfig.java", "backend/src/test/java/com/portfolio/api/ApiConfigurationTest.java"]
+    status: "complete"
+  - chain_id: "TRACE-009"
+    requirement: "REQ-009"
+    plan_phase: "Phase-2"
+    plan_item: "2.1,5.1"
+    tasks: ["T003", "T004", "T015"]
+    files: ["backend/src/main/java/com/portfolio/api/", "backend/src/test/java/com/portfolio/api/"]
+    status: "complete"
+  - chain_id: "TRACE-010"
+    requirement: "REQ-010"
+    plan_phase: "Phase-2"
+    plan_item: "2.1,4.2,5.1,5.2"
+    tasks: ["T004", "T011", "T014", "T015"]
+    files: ["README.md", "docs/api-documentation.md"]
+    status: "complete"
+  - chain_id: "TRACE-011"
+    requirement: "REQ-011"
+    plan_phase: "Phase-1"
+    plan_item: "1.1,1.2,2.1,3.2,3.3,4.1,4.2,5.1,5.2"
+    tasks: ["T001", "T002", "T003", "T005", "T006", "T010", "T013", "T014", "T015"]
+    files: ["backend/src/test/java/com/portfolio/", "docs/api-documentation.md"]
+    status: "partial"
+
+validation:
+  passed: false
+  errors:
+    - "T015 standalone startup and port-7070 smoke verification could not be completed."
+  warnings:
+    - "The first three current projects are a provisional featured selection."
+    - "The unchanged Next.js frontend continues using its own contact route."
+  blocking_issues:
+    - "Java debugger launch tool returned a Maven build failure before starting Main; direct Maven clean test succeeded."

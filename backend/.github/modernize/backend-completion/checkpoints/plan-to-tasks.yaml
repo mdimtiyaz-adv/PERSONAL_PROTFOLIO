@@ -1,0 +1,156 @@
+# Plan-to-Tasks Traceability Checkpoint
+metadata:
+  generated: "2026-12-25"
+  source_plan: "backend/.github/modernize/backend-completion/plan.md"
+  target_tasks: "backend/.github/modernize/backend-completion/plan.md (inline tasks)"
+
+summary:
+  total_plan_items: 10
+  covered_plan_items: 10
+  missing_plan_items: 0
+  coverage_percentage: 100.0
+  total_tasks_generated: 15
+  orphan_tasks: 0
+
+phases:
+  - phase_id: "Phase-1"
+    phase_name: "Setup"
+    items:
+      - item_id: "1.1"
+        description: "Establish backend test tooling."
+        tasks:
+          - task_id: "T001"
+            description: "Add JUnit Jupiter and Javalin TestTools test dependencies."
+        notes: ""
+      - item_id: "1.2"
+        description: "Make Javalin application assembly testable."
+        tasks:
+          - task_id: "T002"
+            description: "Create an injectable ApplicationConfig and PortfolioApplication; keep Main as the port-7070 entry point."
+        notes: ""
+  - phase_id: "Phase-2"
+    phase_name: "Foundational API behavior"
+    items:
+      - item_id: "2.1"
+        description: "Configure CORS and consistent JSON errors."
+        tasks:
+          - task_id: "T003"
+            description: "Add failing CORS and JSON error tests."
+          - task_id: "T004"
+            description: "Implement CORS and JSON exception handling."
+        notes: ""
+  - phase_id: "Phase-3"
+    phase_name: "Portfolio read APIs"
+    items:
+      - item_id: "3.1"
+        description: "Define immutable portfolio data and in-memory sources."
+        tasks:
+          - task_id: "T007"
+            description: "Create domain/response records and hardcoded project/skill lists."
+        notes: ""
+      - item_id: "3.2"
+        description: "Implement project read endpoints."
+        tasks:
+          - task_id: "T005"
+            description: "Add failing project API contract tests."
+          - task_id: "T008"
+            description: "Implement project services and routes."
+        notes: ""
+      - item_id: "3.3"
+        description: "Implement skills and experiences endpoints."
+        tasks:
+          - task_id: "T006"
+            description: "Add failing skills and experiences API tests."
+          - task_id: "T009"
+            description: "Implement skills and experiences services and routes."
+        notes: ""
+  - phase_id: "Phase-4"
+    phase_name: "Contact delivery"
+    items:
+      - item_id: "4.1"
+        description: "Define and test contact validation and provider outcomes."
+        tasks:
+          - task_id: "T010"
+            description: "Add failing contact API tests using a local Resend HTTP stub."
+          - task_id: "T011"
+            description: "Create contact DTOs, environment configuration, and Resend adapter."
+        notes: ""
+      - item_id: "4.2"
+        description: "Add Resend adapter and contact endpoint."
+        tasks:
+          - task_id: "T010"
+            description: "Test contact route behavior through a local Resend stub."
+          - task_id: "T011"
+            description: "Implement the Resend adapter."
+          - task_id: "T012"
+            description: "Implement contact service/controller and route."
+        notes: ""
+  - phase_id: "Phase-5"
+    phase_name: "Cross-cutting verification and test readiness"
+    items:
+      - item_id: "5.1"
+        description: "Verify startup, API behavior, and CORS."
+        tasks:
+          - task_id: "T013"
+            description: "Add service unit tests."
+          - task_id: "T015"
+            description: "Run clean tests and direct startup/API smoke checks with a local Resend stub."
+        notes: ""
+      - item_id: "5.2"
+        description: "Document endpoints and local verification."
+        tasks:
+          - task_id: "T014"
+            description: "Update API documentation."
+          - task_id: "T015"
+            description: "Record reproducible validation commands and results without real Resend calls."
+        notes: ""
+
+missing_plan_items: []
+orphan_tasks: []
+
+upstream_trace:
+  - plan_item: "1.1"
+    source_requirements: ["REQ-001", "REQ-011"]
+    tasks: ["T001"]
+    full_trace: "REQ-001,REQ-011 -> Phase-1.1 -> T001"
+  - plan_item: "1.2"
+    source_requirements: ["REQ-001", "REQ-002", "REQ-011"]
+    tasks: ["T002"]
+    full_trace: "REQ-001,REQ-002,REQ-011 -> Phase-1.2 -> T002"
+  - plan_item: "2.1"
+    source_requirements: ["REQ-001", "REQ-008", "REQ-009", "REQ-010", "REQ-011"]
+    tasks: ["T003", "T004"]
+    full_trace: "REQ-001,REQ-008,REQ-009,REQ-010,REQ-011 -> Phase-2.1 -> T003,T004"
+  - plan_item: "3.1"
+    source_requirements: ["REQ-002", "REQ-003", "REQ-004", "REQ-005", "REQ-006"]
+    tasks: ["T007"]
+    full_trace: "REQ-002,REQ-003,REQ-004,REQ-005,REQ-006 -> Phase-3.1 -> T007"
+  - plan_item: "3.2"
+    source_requirements: ["REQ-002", "REQ-003", "REQ-004", "REQ-008", "REQ-011"]
+    tasks: ["T005", "T008"]
+    full_trace: "REQ-002,REQ-003,REQ-004,REQ-008,REQ-011 -> Phase-3.2 -> T005,T008"
+  - plan_item: "3.3"
+    source_requirements: ["REQ-002", "REQ-003", "REQ-005", "REQ-006", "REQ-008", "REQ-011"]
+    tasks: ["T006", "T009"]
+    full_trace: "REQ-002,REQ-003,REQ-005,REQ-006,REQ-008,REQ-011 -> Phase-3.3 -> T006,T009"
+  - plan_item: "4.1"
+    source_requirements: ["REQ-002", "REQ-007", "REQ-011"]
+    tasks: ["T010", "T011"]
+    full_trace: "REQ-002,REQ-007,REQ-011 -> Phase-4.1 -> T010,T011"
+  - plan_item: "4.2"
+    source_requirements: ["REQ-001", "REQ-002", "REQ-007", "REQ-008", "REQ-009", "REQ-010", "REQ-011"]
+    tasks: ["T010", "T011", "T012"]
+    full_trace: "REQ-001,REQ-002,REQ-007,REQ-008,REQ-009,REQ-010,REQ-011 -> Phase-4.2 -> T010,T011,T012"
+  - plan_item: "5.1"
+    source_requirements: ["REQ-008", "REQ-009", "REQ-010", "REQ-011"]
+    tasks: ["T013", "T015"]
+    full_trace: "REQ-008,REQ-009,REQ-010,REQ-011 -> Phase-5.1 -> T013,T015"
+  - plan_item: "5.2"
+    source_requirements: ["REQ-001", "REQ-007", "REQ-010", "REQ-011"]
+    tasks: ["T014", "T015"]
+    full_trace: "REQ-001,REQ-007,REQ-010,REQ-011 -> Phase-5.2 -> T014,T015"
+
+validation:
+  passed: true
+  errors: []
+  warnings: []
