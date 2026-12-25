@@ -1,0 +1,182 @@
+# Spec-to-Plan Traceability Checkpoint
+metadata:
+  generated: "2026-12-25"
+  source_spec: "User-provided backend requirements in the conversation"
+  target_plan: "backend/.github/modernize/backend-completion/plan.md"
+
+summary:
+  total_requirements: 11
+  covered_requirements: 11
+  missing_requirements: 0
+  coverage_percentage: 100.0
+
+requirements:
+  - req_id: "REQ-001"
+    req_description: "Use Java 21, Maven, Javalin, Jackson, and JSON REST."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-1"
+      phase_name: "Setup"
+      items:
+        - item_id: "1.1"
+          description: "Establish backend test tooling and keep the Java/Maven/Javalin stack."
+        - item_id: "1.2"
+          description: "Make Javalin application assembly testable."
+        - item_id: "2.1"
+          description: "Configure shared JSON and API behavior."
+        - item_id: "5.2"
+          description: "Document the Java 21/Javalin backend stack and run/test commands."
+  - req_id: "REQ-002"
+    req_description: "Use simple layers and keep domain/data/services portable toward Spring Boot."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-1"
+      phase_name: "Setup"
+      items:
+        - item_id: "1.2"
+          description: "Separate app assembly from the process entry point."
+        - item_id: "3.1"
+          description: "Define immutable domain and response records."
+        - item_id: "3.2"
+          description: "Separate project service and controller."
+        - item_id: "3.3"
+          description: "Separate skills/experience services and controllers."
+        - item_id: "4.2"
+          description: "Isolate email delivery behind an adapter."
+  - req_id: "REQ-003"
+    req_description: "Use hardcoded in-memory lists; do not add a database or persist contact submissions."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-3"
+      phase_name: "Portfolio read APIs"
+      items:
+        - item_id: "3.1"
+          description: "Create in-memory portfolio data."
+        - item_id: "3.2"
+          description: "Serve projects from static data."
+        - item_id: "3.3"
+          description: "Serve skills and empty experiences from static data."
+        - item_id: "4.2"
+          description: "Send contacts without a persistence layer."
+  - req_id: "REQ-004"
+    req_description: "Implement project list, detail, and featured endpoints."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-3"
+      phase_name: "Portfolio read APIs"
+      items:
+        - item_id: "3.1"
+          description: "Define project data and stable slugs."
+        - item_id: "3.2"
+          description: "Implement project read endpoints."
+  - req_id: "REQ-005"
+    req_description: "Implement the skills endpoint."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-3"
+      phase_name: "Portfolio read APIs"
+      items:
+        - item_id: "3.1"
+          description: "Define skill groups and static data."
+        - item_id: "3.3"
+          description: "Implement skills API."
+  - req_id: "REQ-006"
+    req_description: "Implement experiences endpoint with an initially empty list."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-3"
+      phase_name: "Portfolio read APIs"
+      items:
+        - item_id: "3.1"
+          description: "Define experience response shape."
+        - item_id: "3.3"
+          description: "Return an empty experiences array."
+  - req_id: "REQ-007"
+    req_description: "Validate contact requests, send through Resend, and do not store submissions."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-4"
+      phase_name: "Contact delivery"
+      items:
+        - item_id: "4.1"
+          description: "Specify and test validation and provider outcomes."
+        - item_id: "4.2"
+          description: "Implement the Resend adapter and contact endpoint."
+  - req_id: "REQ-008"
+    req_description: "Allow CORS from http://localhost:3000."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-2"
+      phase_name: "Foundational API behavior"
+      items:
+        - item_id: "2.1"
+          description: "Configure exact-origin CORS."
+        - item_id: "3.2"
+          description: "Test project routes with CORS."
+        - item_id: "3.3"
+          description: "Test content routes with CORS."
+        - item_id: "4.2"
+          description: "Use shared CORS for contact route."
+        - item_id: "5.1"
+          description: "Verify CORS at runtime."
+  - req_id: "REQ-009"
+    req_description: "Do not add admin, authentication, or authorization."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-2"
+      phase_name: "Foundational API behavior"
+      items:
+        - item_id: "2.1"
+          description: "Keep routes public and omit auth middleware."
+        - item_id: "5.1"
+          description: "Verify public API access."
+  - req_id: "REQ-010"
+    req_description: "Do not modify the Next.js frontend."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-2"
+      phase_name: "Foundational API behavior"
+      items:
+        - item_id: "2.1"
+          description: "Keep implementation inside backend scope."
+        - item_id: "4.2"
+          description: "Leave the current Next.js contact route unchanged."
+        - item_id: "5.1"
+          description: "Test Java endpoints directly."
+        - item_id: "5.2"
+          description: "Document the frontend integration boundary."
+  - req_id: "REQ-011"
+    req_description: "Include executable testing phases for API behavior, CORS, provider outcomes, and startup."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-1"
+      phase_name: "Setup"
+      items:
+        - item_id: "1.1"
+          description: "Add backend test tooling."
+        - item_id: "1.2"
+          description: "Provide testable application assembly."
+        - item_id: "2.1"
+          description: "Add configuration tests."
+        - item_id: "3.2"
+          description: "Test project API contracts."
+        - item_id: "3.3"
+          description: "Test skills and experiences."
+        - item_id: "4.1"
+          description: "Test contact validation."
+        - item_id: "4.2"
+          description: "Test Resend adapter behavior."
+        - item_id: "5.1"
+          description: "Run startup and endpoint verification."
+        - item_id: "5.2"
+          description: "Document reproducible commands."
+
+missing_requirements: []
+orphan_plan_items: []
+
+validation:
+  passed: true
+  errors: []
+  warnings:
+    - "The first three current project cards are a provisional initial featured selection."
+    - "The unchanged frontend continues using its Next.js contact route; Java API integration is not in scope."

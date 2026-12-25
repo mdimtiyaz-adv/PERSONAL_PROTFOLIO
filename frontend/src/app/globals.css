@@ -523,6 +523,32 @@ button {
   display: none;
 }
 
+.skills-feedback {
+  padding: 24px;
+  color: var(--paper);
+  line-height: 1.5;
+}
+
+.skills-feedback-error {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.skills-retry-button {
+  padding: 8px 12px;
+  border: 1px solid var(--paper);
+  background: transparent;
+  color: var(--paper);
+  font: inherit;
+  cursor: pointer;
+}
+
+.skills-retry-button:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 4px;
+}
+
 .skill-card {
   position: relative;
   min-height: 190px;
@@ -619,60 +645,62 @@ button {
 }
 
 .projects-stage {
-  min-height: min(760px, calc(100svh - 120px));
   display: block;
 }
 
+.projects-feedback {
+  min-height: min(760px, calc(100svh - 120px));
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 24px;
+  color: var(--ink-soft);
+  font-size: clamp(16px, 1.7vw, 20px);
+  line-height: 1.45;
+  text-align: center;
+}
+
+.projects-feedback-error {
+  color: #a33c3c;
+}
+
+.projects-retry-button {
+  padding: 10px 15px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-family: "Jersey 15", monospace;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.projects-retry-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
 .projects-stack {
-  width: min(100%, 980px);
-  height: min(70svh, 680px);
-  min-height: 620px;
-  position: relative;
-  position: sticky;
-  top: clamp(96px, 14vh, 140px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.5vw, 28px);
+  width: min(100%, 1080px);
   margin: 0 auto;
-  perspective: 1200px;
 }
 
 .project-stack-card {
   position: relative;
-  position: absolute;
-  inset: 0;
-  z-index: 1;
   display: flex;
   flex-direction: column;
-  padding: clamp(24px, 3vw, 40px);
+  min-height: 460px;
+  padding: clamp(24px, 2vw, 32px);
   overflow: hidden;
   border: 1px solid rgba(28, 36, 49, 0.15);
   border-radius: 24px;
   background: var(--paper-deep);
   box-shadow: 0 12px 30px rgba(28, 36, 49, 0.12);
   color: var(--ink);
-  will-change: transform;
-}
-
-.project-stack-card:nth-child(1) {
-  z-index: 1;
-}
-
-.project-stack-card:nth-child(2) {
-  z-index: 2;
-}
-
-.project-stack-card:nth-child(3) {
-  z-index: 3;
-}
-
-.project-stack-card:nth-child(4) {
-  z-index: 4;
-}
-
-.project-stack-card:nth-child(5) {
-  z-index: 5;
-}
-
-.project-stack-card:nth-child(6) {
-  z-index: 6;
 }
 
 .project-card-topline,
@@ -714,16 +742,16 @@ button {
 .project-card-body {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(260px, 1.1fr);
-  gap: clamp(24px, 5vw, 72px);
+  grid-template-columns: 1fr;
+  gap: 16px;
   align-items: center;
-  padding: 26px 0;
+  padding: 14px 0;
 }
 
 .project-card-copy h3 {
   max-width: 480px;
   font-family: "Jersey 15", monospace;
-  font-size: clamp(38px, 5vw, 70px);
+  font-size: clamp(30px, 2.6vw, 40px);
   font-weight: 400;
   line-height: 0.9;
   letter-spacing: -0.025em;
@@ -731,14 +759,14 @@ button {
 
 .project-card-copy p {
   max-width: 420px;
-  margin-top: 24px;
+  margin-top: 10px;
   color: var(--ink-soft);
-  font-size: clamp(16px, 1.7vw, 20px);
+  font-size: clamp(15px, 1.1vw, 16px);
   line-height: 1.45;
 }
 
 .project-card-visual {
-  min-height: 270px;
+  min-height: 150px;
   display: block;
   position: relative;
   overflow: hidden;
@@ -927,9 +955,14 @@ button {
 }
 
 .project-card-footer {
-  align-items: flex-end;
+  align-items: flex-start;
+  flex-direction: column;
   padding-top: 20px;
   border-top: 1px solid rgba(98, 106, 117, 0.28);
+}
+
+.project-card-footer > * {
+  width: 100%;
 }
 
 .project-tech-list {
@@ -950,7 +983,7 @@ button {
 .project-links {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: 8px 14px;
   font-family: "Jersey 15", monospace;
   font-size: 17px;
@@ -968,6 +1001,7 @@ button {
 .project-links span {
   color: var(--ink-soft);
 }
+
 
 .events-section {
   scroll-margin-top: 96px;
@@ -1007,7 +1041,7 @@ button {
 
 .events-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -1311,7 +1345,8 @@ button {
   text-transform: uppercase;
 }
 
-.booking-field input {
+.booking-field input,
+.booking-field textarea {
   width: 100%;
   min-height: 44px;
   padding: 8px 12px;
@@ -1322,7 +1357,13 @@ button {
   font: 500 16px/1.2 "Instrument Sans", Arial, Helvetica, sans-serif;
 }
 
-.booking-field input:focus-visible {
+.booking-field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.booking-field input:focus-visible,
+.booking-field textarea:focus-visible {
   outline: 3px solid var(--sun);
   outline-offset: 3px;
 }
@@ -1788,20 +1829,22 @@ button {
     min-height: auto !important;
   }
 
+  .projects-feedback {
+    min-height: 180px;
+  }
+
   .projects-stack {
-    height: auto;
-    min-height: 0;
-    display: grid;
-    gap: 20px;
-    position: relative;
-    top: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .events-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .project-stack-card {
     position: relative;
     inset: auto;
     min-height: 460px;
-    transform: none !important;
   }
 
   .project-card-body {
@@ -1832,6 +1875,11 @@ button {
 }
 
 @media (max-width: 620px) {
+  .hero {
+    min-height: max(100vh, 640px);
+    min-height: max(100svh, 640px);
+  }
+
   .navbar {
     width: calc(100% - 32px);
     min-height: 64px;
@@ -1917,8 +1965,7 @@ button {
   }
 
   .projects-stack {
-    height: auto;
-    min-height: 0;
+    grid-template-columns: 1fr;
   }
 
   .project-stack-card {
@@ -1960,11 +2007,6 @@ button {
 }
 
 @media (min-width: 901px) and (max-height: 720px) {
-  .projects-stack {
-    height: min(68svh, 500px);
-    min-height: 480px;
-  }
-
   .project-stack-card {
     padding: 24px;
   }
@@ -2030,24 +2072,6 @@ button {
     transition: none;
   }
 
-  .projects-stage {
-    min-height: auto;
-  }
-
-  .projects-stack {
-    height: auto;
-    min-height: 0;
-    display: grid;
-    gap: 20px;
-    position: relative;
-    top: auto;
-  }
-
-  .project-stack-card {
-    position: relative;
-    inset: auto;
-    transform: none !important;
-  }
 }
 
 @media (max-width: 620px) {

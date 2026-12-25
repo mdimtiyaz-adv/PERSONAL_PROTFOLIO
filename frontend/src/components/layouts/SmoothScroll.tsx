@@ -11,6 +11,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
 
     const lenis = new Lenis({
       anchors: true,
+      allowNestedScroll: "smooth",
       lerp: 0.08,
       respectReducedMotion: true,
     });

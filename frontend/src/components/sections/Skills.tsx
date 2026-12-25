@@ -1,4 +1,49 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { getSkills } from "@/services/api";
+import type { SkillGroupResponse } from "@/types/api";
+
 export default function Skills() {
+  const [skillGroups, setSkillGroups] = useState<SkillGroupResponse[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
+
+  useEffect(() => {
+    let isActive = true;
+
+    getSkills()
+      .then((response) => {
+        if (isActive) {
+          setSkillGroups(response);
+          setLoadError(null);
+        }
+      })
+      .catch((error: unknown) => {
+        if (isActive) {
+          setLoadError(
+            error instanceof Error ? error.message : "Unable to load skills.",
+          );
+        }
+      })
+      .finally(() => {
+        if (isActive) {
+          setIsLoading(false);
+        }
+      });
+
+    return () => {
+      isActive = false;
+    };
+  }, [reloadKey]);
+
+  function retryLoadingSkills() {
+    setLoadError(null);
+    setIsLoading(true);
+    setReloadKey((current) => current + 1);
+  }
+
   return (
     <section className="skills-section" id="skills">
       <div className="skills-inner">
@@ -11,51 +56,44 @@ export default function Skills() {
           </p>
         </div>
 
-        <div className="skills-grid">
-          <article className="skill-card">
-            <p className="skill-number">01</p>
-            <h3>frontend</h3>
-            <ul>
-              <li>React</li>
-              <li>JavaScript</li>
-              <li>Next.js</li>
-              <li>TypeScript</li>
-              <li>HTML &amp; CSS</li>
-            </ul>
-          </article>
-
-          <article className="skill-card">
-            <p className="skill-number">02</p>
-            <h3>backend</h3>
-            <ul>
-              <li>Java</li>
-              <li>Spring Boot</li>
-              <li>REST APIs</li>
-              <li>Security</li>
-            </ul>
-          </article>
-
-          <article className="skill-card">
-            <p className="skill-number">03</p>
-            <h3>data &amp; tools</h3>
-            <ul>
-              <li>SQL</li>
-              <li>Docker</li>
-              <li>REST APIs</li>
-              <li>Testing</li>
-            </ul>
-          </article>
-
-          <article className="skill-card skill-card-ai">
-            <p className="skill-number">04</p>
-            <h3>AI environment</h3>
-            <ul>
-              <li>Claude</li>
-              <li>Vercel</li>
-              <li>Git</li>
-              <li>GitHub</li>
-            </ul>
-          </article>
+        <div className="skills-grid" aria-busy={isLoading}>
+          {isLoading ? (
+            <div className="skills-feedback" role="status">
+              Loading skills…
+            </div>
+          ) : loadError ? (
+            <div
+              className="skills-feedback skills-feedback-error"
+              role="alert"
+            >
+              <p>{loadError}</p>
+              <button
+                className="skills-retry-button"
+                type="button"
+                onClick={retryLoadingSkills}
+              >
+                Try again
+              </button>
+            </div>
+          ) : skillGroups.length === 0 ? (
+            <div className="skills-feedback" role="status">
+              No skills are available right now.
+            </div>
+          ) : (
+            skillGroups.map((group, index) => (
+              <article className="skill-card" key={group.name}>
+                <p className="skill-number">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <h3>{group.name}</h3>
+                <ul>
+                  {group.items.map((skill) => (
+                    <li key={skill}>{skill}</li>
+                  ))}
+                </ul>
+              </article>
+            ))
+          )}
         </div>
       </div>
     </section>

@@ -65,7 +65,10 @@ export default function Contact() {
           </p>
 
           <div className="contact-actions">
-            <a className="button contact-button contact-button-primary" href="/book">
+            <a
+              className="button contact-button contact-button-primary"
+              href="/book"
+            >
               book a call <span aria-hidden="true">↗</span>
             </a>
             <button
@@ -101,8 +104,10 @@ export default function Contact() {
         </div>
 
         <footer className="contact-footer">
-          <span>made with care · 2025</span>
-          <a href="#home">back to top <span aria-hidden="true">↑</span></a>
+          <span>&copy; imtiyaz ansari· 2026</span>
+          <a href="#home">
+            back to top <span aria-hidden="true">↑</span>
+          </a>
         </footer>
       </div>
     </section>
