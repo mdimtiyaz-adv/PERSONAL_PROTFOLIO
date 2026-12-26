@@ -76,6 +76,9 @@ export default function Navbar() {
         <a href="#about" onClick={closeMenu}>
           About
         </a>
+        <a href="#education" onClick={closeMenu}>
+          Education
+        </a>
         <a href="#skills" onClick={closeMenu}>
           Skills
         </a>

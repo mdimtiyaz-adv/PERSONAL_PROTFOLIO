@@ -344,7 +344,8 @@ button {
   background: var(--paper);
 }
 
-.about-section::after {
+.about-section::after,
+.education-section::after {
   content: "";
   position: absolute;
   right: 0;
@@ -402,7 +403,9 @@ button {
 }
 
 .about-content::before,
-.about-content::after {
+.about-content::after,
+.education-card::before,
+.education-card::after {
   content: "";
   position: absolute;
   pointer-events: none;
@@ -421,6 +424,18 @@ button {
   background: var(--paper);
 }
 
+.education-card::before {
+  z-index: -2;
+  inset: 0;
+  background: var(--ink);
+}
+
+.education-card::after {
+  z-index: -1;
+  inset: 5px;
+  background: var(--paper-deep);
+}
+
 .about-content p+p {
   margin-top: 24px;
 }
@@ -429,6 +444,100 @@ button {
   font-size: clamp(22px, 2.5vw, 31px);
   line-height: 1.25;
   letter-spacing: -0.02em;
+}
+
+.education-section {
+  scroll-margin-top: 96px;
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  padding-bottom: 44px;
+}
+
+.education-inner {
+  width: min(1120px, calc(100% - 48px));
+  display: grid;
+  grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr);
+  gap: clamp(36px, 6vw, 88px);
+  align-items: start;
+  margin: 0 auto;
+  padding: clamp(56px, 7vw, 88px) 0;
+}
+
+.education-heading h2 {
+  max-width: 360px;
+  font-family: "Jersey 15", monospace;
+  font-size: clamp(48px, 6vw, 82px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+
+.education-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 620px;
+}
+
+.education-card {
+  position: relative;
+  isolation: isolate;
+  min-height: 0;
+  padding: clamp(18px, 2vw, 24px);
+}
+
+.education-number {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  color: var(--ink-soft);
+  font-family: "Jersey 15", monospace;
+  font-size: 20px;
+}
+
+.education-status {
+  margin-bottom: 10px;
+  padding-right: 40px;
+  color: var(--ink-soft);
+  font-family: "Jersey 15", monospace;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.education-card h3 {
+  max-width: 420px;
+  font-family: "Jersey 15", monospace;
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.education-detail {
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.education-school {
+  margin-top: 8px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.education-gpa {
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-family: "Jersey 15", monospace;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.education-location {
+  margin-top: 8px;
+  color: var(--ink-soft);
 }
 
 .skills-section {
@@ -1738,6 +1847,11 @@ button {
 }
 
 @media (max-width: 900px) {
+  .education-inner {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
   .navbar {
     grid-template-columns: 1fr auto;
     gap: 12px;
@@ -1916,6 +2030,17 @@ button {
 
   .about-content {
     font-size: 17px;
+  }
+
+  .education-inner {
+    width: calc(100% - 32px);
+    min-height: auto;
+    gap: 32px;
+    padding: 64px 0;
+  }
+
+  .education-status {
+    font-size: 14px;
   }
 
   .skills-inner {

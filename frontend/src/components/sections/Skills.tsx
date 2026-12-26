@@ -56,7 +56,14 @@ export default function Skills() {
           </p>
         </div>
 
-        <div className="skills-grid" aria-busy={isLoading}>
+
+        <div
+          className="skills-grid"
+          data-lenis-prevent
+          tabIndex={0}
+          aria-label="Skill categories"
+          aria-busy={isLoading}
+        >
           {isLoading ? (
             <div className="skills-feedback" role="status">
               Loading skills…
