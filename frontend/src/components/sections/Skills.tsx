@@ -59,7 +59,6 @@ export default function Skills() {
 
         <div
           className="skills-grid"
-          data-lenis-prevent
           tabIndex={0}
           aria-label="Skill categories"
           aria-busy={isLoading}
