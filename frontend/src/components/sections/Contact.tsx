@@ -69,7 +69,7 @@ export default function Contact() {
               className="button contact-button contact-button-primary"
               href="/book"
             >
-              book a call <span aria-hidden="true">↗</span>
+              Send a message <span aria-hidden="true">↗</span>
             </a>
             <button
               className="button contact-button contact-button-secondary"
